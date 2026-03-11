@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>钢结构抗震参数换算 (EC8 -> ASCE7)</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; background-color: #f4f7f6; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; text-align: center; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #2980b9; }
+        .result { margin-top: 20px; padding: 15px; background: #e8f4fd; border-left: 5px solid #3498db; }
+        .result p { margin: 5px 0; font-size: 14px; }
+        .val { font-weight: bold; color: #e74c3c; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>EC8 → ASCE 7 抗震参数转换</h2>
+    
+    <div class="input-group">
+        <label>EC8 设计加速度 ag (g)</label>
+        <input type="number" id="ag" value="0.06" step="0.01">
+    </div>
+
+    <div class="input-group">
+        <label>EC8 场地类型 (A/B/C/D/E)</label>
+        <select id="soilType">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D" selected>D</option>
+            <option value="E">E</option>
+        </select>
+    </div>
+
+    <button onclick="calculate()">开始转换</button>
+
+    <div id="resultBox" class="result" style="display:none;">
+        <h3>计算结果 (ASCE 7 对应项):</h3>
+        <p>对应 ASCE7 场地类别: <span class="val" id="res_soil"></span></p>
+        <p>ASCE7 设计谱 Sds: <span class="val" id="res_sds"></span> g</p>
+        <p>ASCE7 设计谱 Sd1: <span class="val" id="res_sd1"></span> g</p>
+        <p>推荐 ASCE7 R 因子: <span class="val" id="res_r"></span></p>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        // 这里放入你 Excel 中的逻辑公式
+        let ag = parseFloat(document.getElementById('ag').value);
+        let soil = document.getElementById('soilType').value;
+
+        // 示例简化逻辑（实际需根据你的 Excel 复杂公式填充）
+        let sds = (ag * 2.5 * 1.2 * 0.66).toFixed(3); 
+        let sd1 = (ag * 1.5).toFixed(3);
+        
+        document.getElementById('res_soil').innerText = soil;
+        document.getElementById('res_sds').innerText = sds;
+        document.getElementById('res_sd1').innerText = sd1;
+        document.getElementById('res_r').innerText = "7 (钢框架)";
+        
+        document.getElementById('resultBox').style.display = 'block';
+    }
+</script>
+</body>
+</html>
